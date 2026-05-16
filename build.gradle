@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.lavan.temporal'
+version = '0.1.0'
+
+repositories { mavenCentral() }
+
+def temporalSdkVersion = '1.26.2' // bump as needed
+
+dependencies {
+    implementation "io.temporal:temporal-sdk:${temporalSdkVersion}"
+    implementation 'org.slf4j:slf4j-simple:2.0.13'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation "io.temporal:temporal-testing:${temporalSdkVersion}"
+}
+
+test { useJUnitPlatform() }
+
+application {
+    mainClass = 'com.lavan.temporal.order.WorkerApp'
+}
+
+// Convenience task: ./gradlew -q runStarter
+tasks.register('runStarter', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.lavan.temporal.order.StarterApp'
+}
